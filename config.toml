@@ -1,19 +1,19 @@
-baseURL = "https://pavolloffay.github.io/"
-languageCode = "en-us"
+baseURL = "https://pavolloffay.github.io/website/"
+relativeURLs = true
+locale = "en-us"
 title = "Pavol Loffay"
 theme = "light-hugo"
 publishDir = "docs"
-staticDir = ["static"]
-googleAnalytics = "UA-111628265-1"
 
-author = "Pavol Loffay"
-copyright = "© Copyright 2018 Pavol Loffay"
+copyright = "© Pavol Loffay"
 
-[Params]
+[params]
+  author = "Pavol Loffay"
   description = "Software Engineer"
   email = "p.loffay@gmail.com"
   github = "pavolloffay"
-  twitter = "ploffay"
   linkedin = "pavolloffay"
   youtube = "PavolLoffay"
   logo = "images/logo.png"
+  youtubePlaylistId = "PLtPGJh48usDLvlVC6jRTMtN86K4ZrT8Ok"
+  youtubePlaylistTitle = "Conference Talks"

@@ -1,0 +1,118 @@
+{{ partial "header.html" . }}
+<main class="home-container">
+	{{ with .Site.Params.youtubePlaylistId }}
+	{{ $playlistId := . }}
+	{{ $feedURL := printf "https://www.youtube.com/feeds/videos.xml?playlist_id=%s" $playlistId }}
+	{{ $entries := slice }}
+	{{ with try (resources.GetRemote $feedURL) }}
+		{{ with .Err }}
+			{{ warnf "Could not fetch YouTube playlist feed: %s" . }}
+		{{ else with .Value }}
+			{{ with . | transform.Unmarshal }}
+				{{ with .entry }}
+					{{ $entries = . }}
+				{{ end }}
+			{{ end }}
+		{{ end }}
+	{{ end }}
+
+	<section id="talks" class="home-section" aria-labelledby="talks-heading">
+		<div class="section-header">
+			<h2 id="talks-heading">{{ $.Site.Params.youtubePlaylistTitle | default "Conference Talks" }}</h2>
+			<a class="section-action" href="https://www.youtube.com/playlist?list={{ $playlistId }}" target="_blank" rel="noopener noreferrer">
+				View playlist on YouTube
+				<svg class="external-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/>
+					<path d="M9.5 2.5h4v4"/>
+					<path d="M7.5 8.5l6-6"/>
+				</svg>
+			</a>
+		</div>
+
+		<div class="playlist-layout" data-playlist-id="{{ $playlistId }}">
+			<div class="video-container">
+				<iframe
+					id="talks-player"
+					src="https://www.youtube.com/embed/videoseries?list={{ $playlistId }}&enablejsapi=1&rel=0"
+					title="{{ $.Site.Params.youtubePlaylistTitle | default "YouTube Playlist" }}"
+					frameborder="0"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					referrerpolicy="strict-origin-when-cross-origin"
+					allowfullscreen>
+				</iframe>
+			</div>
+			<aside class="playlist-sidebar" aria-label="Playlist videos">
+				<div class="playlist-list" role="list">
+					{{ range $index, $entry := $entries }}
+					{{ $videoId := strings.TrimPrefix "yt:video:" $entry.id }}
+					<button
+						type="button"
+						class="playlist-item{{ if eq $index 0 }} is-active{{ end }}"
+						data-video-id="{{ $videoId }}"
+						data-index="{{ $index }}"
+						data-video-title="{{ $entry.title }}"
+						{{ if eq $index 0 }}aria-current="true"{{ end }}>
+						<img
+							class="playlist-thumb"
+							src="https://i.ytimg.com/vi/{{ $videoId }}/mqdefault.jpg"
+							alt=""
+							loading="lazy"
+							width="96"
+							height="54" />
+						<span class="playlist-item-info">
+							<span class="playlist-item-title">{{ $entry.title }}</span>
+							{{ with $entry.published }}
+								<span class="playlist-item-date">{{ time.AsTime . | time.Format "Jan 2006" }}</span>
+							{{ end }}
+						</span>
+					</button>
+					{{ end }}
+				</div>
+			</aside>
+		</div>
+		<script src="/js/playlist.js" defer></script>
+	</section>
+	{{ end }}
+
+	{{ with hugo.Data.posts.posts }}
+	<section id="blog-posts" class="home-section" aria-labelledby="blog-posts-heading">
+		<div class="section-header">
+			<h2 id="blog-posts-heading">Latest Blog Posts</h2>
+		</div>
+		<div class="blog-list">
+			{{ range . }}
+			<article class="blog-item">
+				<a class="blog-item-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+					<div class="blog-item-header">
+						<h3 class="blog-item-title">
+							<span>{{ .title }}</span>
+							<svg class="external-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/>
+								<path d="M9.5 2.5h4v4"/>
+								<path d="M7.5 8.5l6-6"/>
+							</svg>
+						</h3>
+					</div>
+					<div class="blog-item-meta">
+						{{ with .date }}
+							<time datetime="{{ . }}">{{ time.AsTime . | time.Format "Jan 2, 2006" }}</time>
+						{{ end }}
+						{{ with .source }}
+							<span class="blog-source-badge">{{ . }}</span>
+						{{ end }}
+					</div>
+					{{ with .summary }}
+						<p class="blog-item-summary">{{ . }}</p>
+					{{ end }}
+				</a>
+			</article>
+			{{ end }}
+		</div>
+	</section>
+	{{ end }}
+
+	{{ range first 10 (where .Site.RegularPages "Type" "post") }}
+		{{ .Render "summary" }}
+	{{ end }}
+</main>
+{{ partial "footer.html" . }}

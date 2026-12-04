@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en-us" }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} &middot; {{ .Site.Title }}{{ end }}</title>
+		<link rel="canonical" href="{{ .Permalink }}">
+		<link rel="stylesheet" type="text/css" href="/css/main.css" />
+		{{ with .OutputFormats.Get "rss" }}
+			<link href="/index.xml" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" />
+		{{ end }}
+		{{ partial "head.html" . }}
+	</head>
+	<body id="top">
+		<header class="site-header">
+			<a id="title" href="/" title="{{ .Site.Title }}">
+				{{ if .Site.Params.logo }}
+					<img id="logo" alt="{{ .Site.Title }}" src="/{{ .Site.Params.logo }}" />
+				{{ end }}
+				{{ if .Site.Title }}
+					<h1>{{ .Site.Title }}</h1>
+				{{ end }}
+			</a>
+			{{ if .Site.Params.description }}
+				<p class="site-description">{{ .Site.Params.description }}</p>
+			{{ end }}
+			<div id="social">
+				{{ $icon_size := "44px" }}
+				{{ if .Site.Params.email }}
+				<a href="mailto:{{ .Site.Params.email }}" title="Email" aria-label="Email">
+					<img alt="Email" height="{{ $icon_size }}" width="{{ $icon_size }}" src="/images/email.svg" />
+				</a>
+				{{ end }}
+				{{ if .Site.Params.github }}
+				<a href="https://github.com/{{ .Site.Params.github }}" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+					<img alt="GitHub" height="{{ $icon_size }}" width="{{ $icon_size }}" src="/images/github.svg" />
+				</a>
+				{{ end }}
+				{{ if .Site.Params.facebook }}
+				<a href="https://facebook.com/{{ .Site.Params.facebook }}" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+					<img alt="Facebook" height="{{ $icon_size }}" width="{{ $icon_size }}" src="/images/facebook.svg" />
+				</a>
+				{{ end }}
+				{{ if .Site.Params.twitter }}
+				<a href="https://twitter.com/{{ .Site.Params.twitter }}" title="Twitter" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+					<img alt="Twitter" height="{{ $icon_size }}" width="{{ $icon_size }}" src="/images/twitter.svg" />
+				</a>
+				{{ end }}
+				{{ if .Site.Params.linkedin }}
+				<a href="https://linkedin.com/in/{{ .Site.Params.linkedin }}" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+					<img alt="LinkedIn" height="{{ $icon_size }}" width="{{ $icon_size }}" src="/images/linkedin.svg" />
+				</a>
+				{{ end }}
+				{{ if .Site.Params.youtube }}
+				<a href="https://youtube.com/c/{{ .Site.Params.youtube }}" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+					<img alt="YouTube" height="{{ $icon_size }}" width="{{ $icon_size }}" src="/images/youtube.svg" />
+				</a>
+				{{ end }}
+			</div>
+		</header>

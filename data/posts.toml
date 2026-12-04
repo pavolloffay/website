@@ -1,0 +1,64 @@
+# External blog posts displayed on the homepage.
+# Add new entries at the top of the list.
+# Fields:
+#   title   - Article title (required)
+#   url     - External link to the article (required)
+#   date    - Publication date in YYYY-MM-DD format (required)
+#   source  - Website or publication name (optional)
+#   summary - Short one-line description (optional)
+
+[[posts]]
+  title = "Simplify distributed tracing: ObservabilityInstaller installation"
+  url = "https://developers.redhat.com/articles/2026/05/05/simplify-distributed-tracing-observabilityinstaller-installation"
+  date = "2026-05-05"
+  source = "Red Hat Developer"
+  summary = "Deploy a production-ready distributed tracing stack on OpenShift with declarative ObservabilityInstaller configuration."
+
+[[posts]]
+  title = "Building AI Travel app in 2026: From Figma to the App Store in a Day"
+  url = "https://ploffay.medium.com/building-ai-travel-app-in-2026-from-figma-to-the-app-store-in-a-day-a1d0049fb2a2"
+  date = "2026-03-15"
+  source = "Medium"
+  summary = "Lessons learned building and shipping an AI-powered mobile travel app MVP in a single day."
+
+[[posts]]
+  title = "How Quarkus works with OpenTelemetry on OpenShift"
+  url = "https://developers.redhat.com/articles/2025/07/07/how-quarkus-works-opentelemetry-openshift"
+  date = "2025-07-07"
+  source = "Red Hat Developer"
+  summary = "Capture telemetry signals with the Quarkus OpenTelemetry extension and deploy observable services on OpenShift."
+
+[[posts]]
+  title = "Boost Red Hat Device Edge observability with OpenTelemetry"
+  url = "https://developers.redhat.com/articles/2025/05/29/boost-red-hat-device-edge-observability-opentelemetry"
+  date = "2025-05-29"
+  source = "Red Hat Developer"
+  summary = "Collect telemetry from edge workloads using the OpenTelemetry Collector and bootable containers."
+
+[[posts]]
+  title = "Implement LLM observability with Dynatrace on OpenShift AI"
+  url = "https://developers.redhat.com/articles/2025/05/21/implement-llm-observability-dynatrace-openshift-ai"
+  date = "2025-05-21"
+  source = "Red Hat Developer"
+  summary = "Monitor vLLM inference workloads on OpenShift AI using OpenTelemetry and Dynatrace dashboards."
+
+[[posts]]
+  title = "Best practices for migration from Jaeger to Tempo"
+  url = "https://developers.redhat.com/articles/2025/04/09/best-practices-migration-jaeger-tempo"
+  date = "2025-04-09"
+  source = "Red Hat Developer"
+  summary = "Architectural guidelines for transitioning distributed tracing platforms from Jaeger to Grafana Tempo using OTLP."
+
+[[posts]]
+  title = "Red Hat OpenShift as OpenTelemetry (OTLP) native platform"
+  url = "https://developers.redhat.com/articles/2024/05/16/red-hat-openshift-opetelemetry-otlp-native-platform"
+  date = "2024-05-16"
+  source = "Red Hat Developer"
+  summary = "Decoupling telemetry data collection from storage backends with OTLP ingestion on OpenShift."
+
+[[posts]]
+  title = "Distributed tracing in Knative"
+  url = "https://opentelemetry.io/blog/2022/knative/"
+  date = "2022-04-12"
+  source = "OpenTelemetry Blog"
+  summary = "How distributed tracing works in Knative serverless environments with OpenTelemetry."
